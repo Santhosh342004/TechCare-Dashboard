@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechCare | Dark Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="#">
+                <b>✚</b> TechCare
+            </a>
+
+            <small class="nav-label">WORKSPACE</small>
+
+            <nav>
+                <button class="nav active" data-page="dashboard">
+                    ▦　Dashboard
+                </button>
+
+                <button class="nav" data-page="patients">
+                    ♙　Patients
+                </button>
+
+                <button class="nav" data-page="appointments">
+                    ▣　Appointments
+                </button>
+
+                <button class="nav" data-page="analytics">
+                    ▥　Analytics
+                </button>
+            </nav>
+
+            <small class="nav-label">PREFERENCES</small>
+
+            <nav>
+                <button class="nav" id="notificationsNav">
+                    ♧　Notifications
+                    <i id="unreadCount">3</i>
+                </button>
+
+                <button class="nav" id="themeToggle">
+                    ☀　Light mode
+                </button>
+            </nav>
+
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+
+                <div class="help">
+                    <b>✦ Need assistance?</b>
+
+                    <p>
+                        Visit our support center for help.
+                    </p>
+
+                    <button id="support">
+                        Contact support →
+                    </button>
+                </div>
+
+                <div class="profile">
+                    <span class="avatar">AM</span>
+
+                    <span>
+                        <b>Alex Morgan</b>
+                        <small>Administrator</small>
+                    </span>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div class="head-left">
+
+                    <button class="icon-btn mobile" id="menu">
+                        ☰
+                    </button>
+
+                    <div>
+                        <small>
+                            Workspace /
+                            <span id="crumb">Dashboard</span>
+                        </small>
+
+                        <h1 id="heading">
+                            Dashboard overview
+                        </h1>
+                    </div>
+
+                </div>
+
+                <div class="head-right">
+
+                    <span id="today"></span>
+
+                    <button class="icon-btn" id="bell">
+                        ♧
+                        <em></em>
+                    </button>
+
+                    <span class="avatar">AM</span>
+
+                </div>
+
+            </header>
+
+            <!-- Page Content -->
+            <div class="content">
+
+                <!-- Dashboard Page -->
+                <section class="page show" id="dashboard">
+
+                    <div class="welcome">
+
+                        <div>
+                            <h2>Good morning, Alex 👋</h2>
+
+                            <p>
+                                Here's what's happening at your clinic today.
+                            </p>
+                        </div>
+
+                        <button class="primary" id="newAppointment">
+                            ＋ New appointment
+                        </button>
+
+                    </div>
+
+                    <!-- Dashboard Statistics -->
+                    <div class="stats">
+
+                        <article class="stat">
+                            <div>
+                                Total patients
+                                <span class="bubble teal">♙</span>
+                            </div>
+
+                            <strong id="patientTotal">248</strong>
+
+                            <small>
+                                <b>↗ 12.8%</b> vs last month
+                            </small>
+                        </article>
+
+                        <article class="stat">
+                            <div>
+                                Appointments
+                                <span class="bubble purple">▣</span>
+                            </div>
+
+                            <strong id="apptTotal">36</strong>
+
+                            <small>
+                                <b>↗ 8.2%</b> vs last month
+                            </small>
+                        </article>
+
+                        <article class="stat">
+                            <div>
+                                Available doctors
+                                <span class="bubble orange">♧</span>
+                            </div>
+
+                            <strong>12</strong>
+
+                            <small>Across 4 departments</small>
+                        </article>
+
+                        <article class="stat">
+                            <div>
+                                Pending reviews
+                                <span class="bubble pink">◷</span>
+                            </div>
+
+                            <strong id="reviews">08</strong>
+
+                            <small class="warn">Needs attention</small>
+                        </article>
+
+                    </div>
+
+                    <!-- Dashboard Charts -->
+                    <div class="grid two">
+
+                        <article class="panel">
+
+                            <div class="panel-head">
+
+                                <div>
+                                    <h3>Patient activity</h3>
+                                    <p>Patient visits over time</p>
+                                </div>
+
+                                <select id="activityRange">
+                                    <option value="7">Last 7 months</option>
+                                    <option value="4">Last 4 months</option>
+                                    <option value="3">Last 3 months</option>
+                                </select>
+
+                            </div>
+
+                            <div class="chart">
+                                <canvas id="activityChart"></canvas>
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-head">
+                                <div>
+                                    <h3>Patient distribution</h3>
+                                    <p>By department</p>
+                                </div>
+                            </div>
+
+                            <div class="chart doughnut">
+                                <canvas id="departmentChart"></canvas>
+                            </div>
+
+                            <div class="legend">
+                                <span>● Cardiology <b>38%</b></span>
+                                <span>● Neurology <b>26%</b></span>
+                                <span>● Orthopedics <b>21%</b></span>
+                                <span>● General <b>15%</b></span>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <!-- Recent Patients and Upcoming Appointments -->
+                    <div class="grid lower">
+
+                        <article class="panel">
+
+                            <div class="panel-head">
+
+                                <div>
+                                    <h3>Recent patients</h3>
+                                    <p>Latest patient registrations</p>
+                                </div>
+
+                                <button class="link" data-go="patients">
+                                    View all →
+                                </button>
+
+                            </div>
+
+                            <div class="scroll">
+
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Patient</th>
+                                            <th>Department</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="recentPatients"></tbody>
+                                </table>
+
+                            </div>
+
+                        </article>
+
+                        <article class="panel">
+
+                            <div class="panel-head">
+
+                                <div>
+                                    <h3>Upcoming appointments</h3>
+                                    <p>Your next scheduled visits</p>
+                                </div>
+
+                                <button class="link" data-go="appointments">
+                                    View all →
+                                </button>
+
+                            </div>
+
+                            <div id="upcoming" class="upcoming"></div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- Patients Page -->
+                <section class="page" id="patients">
+
+                    <div class="section-title">
+
+                        <div>
+                            <h2>Patient directory</h2>
+                            <p>Manage and view registered patients.</p>
+                        </div>
+
+                        <button class="primary" id="addPatient">
+                            ＋ Add patient
+                        </button>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="filters">
+
+                            <input
+                                id="patientSearch"
+                                placeholder="⌕ Search patients..."
+                            >
+
+                            <select id="departmentFilter">
+                                <option value="">All departments</option>
+                                <option>Cardiology</option>
+                                <option>Neurology</option>
+                                <option>Orthopedics</option>
+                                <option>General</option>
+                            </select>
+
+                            <select id="statusFilter">
+                                <option value="">All statuses</option>
+                                <option>Active</option>
+                                <option>Recovering</option>
+                                <option>Review</option>
+                            </select>
+
+                        </div>
+
+                        <div class="scroll">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>ID</th>
+                                        <th>Department</th>
+                                        <th>Last visit</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="patientTable"></tbody>
+                            </table>
+
+                        </div>
+
+                        <p class="table-foot" id="patientCount"></p>
+
+                    </article>
+
+                </section>
+
+                <!-- Appointments Page -->
+                <section class="page" id="appointments">
+
+                    <div class="section-title">
+
+                        <div>
+                            <h2>Appointments</h2>
+                            <p>View and manage clinic appointments.</p>
+                        </div>
+
+                        <button class="primary" id="schedule">
+                            ＋ Schedule appointment
+                        </button>
+
+                    </div>
+
+                    <!-- Appointment Summary -->
+                    <div class="summary">
+
+                        <article class="panel">
+                            <small>All appointments</small>
+                            <strong id="allAppts">0</strong>
+                        </article>
+
+                        <article class="panel">
+                            <small>Scheduled</small>
+                            <strong id="scheduled">0</strong>
+                        </article>
+
+                        <article class="panel">
+                            <small>Completed</small>
+                            <strong id="completed">0</strong>
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="filters">
+
+                            <input
+                                id="appointmentSearch"
+                                placeholder="⌕ Search appointments..."
+                            >
+
+                            <select id="appointmentStatus">
+                                <option value="">All statuses</option>
+                                <option>Scheduled</option>
+                                <option>Completed</option>
+                                <option>Cancelled</option>
+                            </select>
+
+                        </div>
+
+                        <div class="scroll">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Department</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="appointmentTable"></tbody>
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- Analytics Page -->
+                <section class="page" id="analytics">
+
+                    <div class="section-title">
+
+                        <div>
+                            <h2>Health analytics</h2>
+                            <p>
+                                Explore patient health trends and demo measurements.
+                            </p>
+                        </div>
+
+                        <button class="secondary" id="download">
+                            ↓ Download report
+                        </button>
+
+                    </div>
+
+                    <!-- Analytics Selectors -->
+                    <article class="panel selectors">
+
+                        <label>
+                            Patient
+
+                            <select id="analyticsPatient"></select>
+                        </label>
+
+                        <label>
+                            Measurement
+
+                            <select id="metric">
+                                <option value="bp">Blood pressure</option>
+                                <option value="heart">Heart rate</option>
+                                <option value="glucose">Glucose</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Period
+
+                            <select id="range">
+                                <option value="6">Last 6 months</option>
+                                <option value="4">Last 4 months</option>
+                                <option value="3">Last 3 months</option>
+                            </select>
+                        </label>
+
+                    </article>
+
+                    <!-- Health Statistics -->
+                    <div class="stats">
+
+                        <article class="stat">
+                            <div>Latest systolic</div>
+                            <strong id="sys">120</strong>
+                            <small>mmHg · demo reading</small>
+                        </article>
+
+                        <article class="stat">
+                            <div>Latest diastolic</div>
+                            <strong id="dia">80</strong>
+                            <small>mmHg · demo reading</small>
+                        </article>
+
+                        <article class="stat">
+                            <div>Latest heart rate</div>
+                            <strong id="hr">72</strong>
+                            <small>bpm · demo reading</small>
+                        </article>
+
+                        <article class="stat">
+                            <div>Latest glucose</div>
+                            <strong id="glu">95</strong>
+                            <small>mg/dL · demo reading</small>
+                        </article>
+
+                    </div>
+
+                    <!-- Health Chart -->
+                    <article class="panel">
+
+                        <div class="panel-head">
+
+                            <div>
+                                <h3 id="healthTitle">Blood pressure trends</h3>
+                                <p>Historical demo measurements</p>
+                            </div>
+
+                        </div>
+
+                        <div class="chart large">
+                            <canvas id="healthChart"></canvas>
+                        </div>
+
+                    </article>
+
+                    <p class="disclaimer">
+                        Fictional demo readings only. Not medical advice or a
+                        substitute for clinical records.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                © 2026 TechCare · All rights reserved
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-backdrop" id="modalBackdrop">
+
+        <div class="modal">
+
+            <div class="modal-head">
+
+                <div>
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDesc"></p>
+                </div>
+
+                <button class="icon-btn" id="closeModal">
+                    ✕
+                </button>
+
+            </div>
+
+            <form id="modalForm">
+
+                <div id="modalFields" class="form-grid"></div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="secondary" id="cancelModal">
+                        Cancel
+                    </button>
+
+                    <button class="primary" id="saveModal">
+                        Save
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Notifications Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop">
+
+        <aside class="drawer">
+
+            <div class="panel-head">
+
+                <div>
+                    <h3>Notifications</h3>
+                    <p>Recent clinic updates</p>
+                </div>
+
+                <button class="icon-btn" id="closeDrawer">
+                    ✕
+                </button>
+
+            </div>
+
+            <div id="notificationList"></div>
+
+            <button class="secondary full" id="markRead">
+                Mark all as read
+            </button>
+
+        </aside>
+
+    </div>
+
+    <!-- Toast Messages -->
+    <div class="toasts" id="toasts"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

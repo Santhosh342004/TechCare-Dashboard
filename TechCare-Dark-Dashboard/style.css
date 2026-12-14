@@ -1,0 +1,1108 @@
+
+/* =====================================
+   1. ROOT VARIABLES
+===================================== */
+
+:root {
+    --bg: #0b1218;
+    --surface: #121e26;
+    --surface2: #192832;
+    --text: #e8f0f2;
+    --muted: #91a4ad;
+    --border: #263943;
+    --primary: #35c7b3;
+    --soft: #173c3b;
+    --shadow: 0 10px 35px #0003;
+}
+
+
+/* =====================================
+   2. GLOBAL STYLES
+===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font: 14px "DM Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   3. MAIN LAYOUT
+===================================== */
+
+.shell {
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: #0e1920;
+    border-right: 1px solid var(--border);
+    padding: 27px 17px 15px;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+}
+
+main {
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   4. BRAND
+===================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font: 800 23px Manrope, sans-serif;
+    margin: 0 9px 44px;
+}
+
+.brand b {
+    background: var(--primary);
+    color: #06201e;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+}
+
+
+/* =====================================
+   5. SIDEBAR NAVIGATION
+===================================== */
+
+.nav-label {
+    font-size: 10px;
+    color: #71858f;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 32px;
+}
+
+.nav {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    padding: 12px 13px;
+    border-radius: 8px;
+}
+
+.nav:hover,
+.nav.active {
+    background: var(--soft);
+    color: var(--primary);
+}
+
+.nav.active {
+    font-weight: 700;
+}
+
+.nav i {
+    float: right;
+    font-style: normal;
+    background: #54303e;
+    color: #ff9db1;
+    border-radius: 20px;
+    padding: 3px 7px;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   6. SIDEBAR BOTTOM
+===================================== */
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.help {
+    padding: 16px;
+    background: #142f32;
+    border: 1px solid #204c4a;
+    border-radius: 11px;
+    margin-bottom: 18px;
+}
+
+.help p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 8px 0 12px;
+}
+
+.help button,
+.link {
+    border: 0;
+    background: none;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.profile {
+    border-top: 1px solid var(--border);
+    padding: 17px 4px 3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #244c4b;
+    color: #8de6d8;
+    font-weight: 700;
+}
+
+.profile small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+
+/* =====================================
+   7. TOP HEADER
+===================================== */
+
+.topbar {
+    height: 83px;
+    padding: 0 34px;
+    background: #101b22;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.head-left,
+.head-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.topbar small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.topbar small span {
+    color: var(--primary);
+}
+
+h1 {
+    font: 700 19px Manrope, sans-serif;
+    margin-top: 5px;
+}
+
+.head-right {
+    gap: 17px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   8. ICON BUTTONS
+===================================== */
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 9px;
+    position: relative;
+}
+
+.icon-btn em {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #ff718e;
+    border-radius: 50%;
+    right: 7px;
+    top: 6px;
+}
+
+.mobile {
+    display: none;
+}
+
+
+/* =====================================
+   9. CONTENT AND PAGE ANIMATION
+===================================== */
+
+.content {
+    padding: 28px 34px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.show {
+    display: block;
+    animation: fade .2s;
+}
+
+@keyframes fade {
+    from {
+        opacity: .5;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* =====================================
+   10. WELCOME AND SECTION TITLES
+===================================== */
+
+.welcome,
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.welcome h2,
+.section-title h2 {
+    font: 700 21px Manrope, sans-serif;
+    margin-bottom: 6px;
+}
+
+.welcome p,
+.section-title p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   11. PRIMARY AND SECONDARY BUTTONS
+===================================== */
+
+.primary,
+.secondary {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.primary {
+    background: var(--primary);
+    color: #06201e;
+}
+
+.primary:hover {
+    background: #63dfce;
+}
+
+.secondary {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* =====================================
+   12. DASHBOARD STATISTICS
+===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat,
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.stat {
+    padding: 19px;
+}
+
+.stat > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat strong {
+    display: block;
+    font: 800 27px Manrope;
+    margin: 13px 0 7px;
+}
+
+.stat small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.stat small b {
+    color: #4dd6a4;
+}
+
+.warn {
+    color: #f3b45d !important;
+}
+
+
+/* =====================================
+   13. STATISTIC ICON COLORS
+===================================== */
+
+.bubble {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.teal {
+    color: #4dd6c2;
+    background: #173c3b;
+}
+
+.purple {
+    color: #b2a1ff;
+    background: #302a4a;
+}
+
+.orange {
+    color: #f4b86e;
+    background: #493723;
+}
+
+.pink {
+    color: #f18eae;
+    background: #482938;
+}
+
+
+/* =====================================
+   14. GRID AND PANELS
+===================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 18px;
+    margin-bottom: 19px;
+}
+
+.grid.lower {
+    grid-template-columns: 1.2fr 1fr;
+}
+
+.panel {
+    padding: 20px;
+    min-width: 0;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.panel-head h3 {
+    font: 700 14px Manrope;
+    margin-bottom: 5px;
+}
+
+.panel-head p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* =====================================
+   15. INPUTS AND SELECT ELEMENTS
+===================================== */
+
+select,
+input {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 11px;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   16. CHARTS
+===================================== */
+
+.chart {
+    height: 245px;
+    position: relative;
+    width: 100%;
+}
+
+.chart.doughnut {
+    height: 190px;
+    max-width: 250px;
+    margin: auto auto 12px;
+}
+
+.legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.legend span:nth-child(1) {
+    color: #35c7b3;
+}
+
+.legend span:nth-child(2) {
+    color: #9d89ef;
+}
+
+.legend span:nth-child(3) {
+    color: #e7a14e;
+}
+
+.legend span:nth-child(4) {
+    color: #df7895;
+}
+
+.legend b {
+    float: right;
+    color: var(--text);
+}
+
+
+/* =====================================
+   17. TABLES
+===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+    background: var(--surface2);
+}
+
+td {
+    font-size: 11px;
+    border-bottom: 1px solid var(--border);
+}
+
+th,
+td {
+    padding: 13px 10px;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+
+/* =====================================
+   18. PATIENT TABLE DETAILS
+===================================== */
+
+.patient-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.patient-cell strong,
+.patient-cell small {
+    display: block;
+}
+
+.patient-cell small {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.mini-avatar {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    color: #6cddcc;
+    font-weight: 700;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   19. STATUS LABELS AND ACTIONS
+===================================== */
+
+.status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.active-status,
+.completed-status {
+    color: #69dfb6;
+    background: #173b35;
+}
+
+.recovering-status,
+.scheduled-status {
+    color: #f4c16e;
+    background: #40351f;
+}
+
+.review-status,
+.cancelled-status {
+    color: #ff9db1;
+    background: #472936;
+}
+
+.action {
+    color: var(--primary);
+    background: none;
+    border: 0;
+    font-weight: 700;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   20. UPCOMING APPOINTMENTS
+===================================== */
+
+.upcoming {
+    display: grid;
+    gap: 14px;
+}
+
+.visit {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.visit-time {
+    min-width: 53px;
+    padding: 8px 5px;
+    background: var(--soft);
+    color: var(--primary);
+    text-align: center;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.visit strong,
+.visit small {
+    display: block;
+}
+
+.visit strong {
+    font-size: 11px;
+}
+
+.visit small {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+
+/* =====================================
+   21. FILTERS AND TABLE FOOTER
+===================================== */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.filters input {
+    min-width: 210px;
+    flex: 1;
+}
+
+.table-foot {
+    color: var(--muted);
+    padding-top: 15px;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   22. APPOINTMENT SUMMARY
+===================================== */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.summary .panel {
+    padding: 17px;
+}
+
+.summary small {
+    color: var(--muted);
+}
+
+.summary strong {
+    display: block;
+    font: 700 23px Manrope;
+    margin-top: 7px;
+}
+
+
+/* =====================================
+   23. ANALYTICS SELECTORS
+===================================== */
+
+.selectors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.selectors label {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.selectors select {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+}
+
+.large {
+    height: 350px;
+}
+
+.disclaimer {
+    color: var(--muted);
+    font-size: 10px;
+    margin: 14px 2px;
+}
+
+
+/* =====================================
+   24. FOOTER
+===================================== */
+
+footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+    padding: 17px 34px;
+}
+
+
+/* =====================================
+   25. MODAL
+===================================== */
+
+.modal-backdrop,
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #000b;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-backdrop.open,
+.drawer-backdrop.open {
+    display: flex;
+}
+
+.modal {
+    width: min(510px, 100%);
+    background: #14232c;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.modal-head h2 {
+    font: 700 18px Manrope;
+    margin-bottom: 5px;
+}
+
+.modal-head p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.field label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 23px;
+}
+
+
+/* =====================================
+   26. NOTIFICATIONS DRAWER
+===================================== */
+
+.drawer-backdrop {
+    justify-content: flex-end;
+    padding: 0;
+}
+
+.drawer {
+    height: 100%;
+    width: min(390px, 100%);
+    background: #14232c;
+    padding: 25px;
+    overflow: auto;
+    border-left: 1px solid var(--border);
+}
+
+.notice {
+    display: flex;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.notice-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.notice strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.notice p,
+.notice small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.notice small {
+    display: block;
+    margin-top: 6px;
+}
+
+.notice.unread {
+    background: #173239;
+    margin: 0 -10px;
+    padding: 16px 10px;
+    border-radius: 8px;
+}
+
+.full {
+    width: 100%;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   27. TOAST NOTIFICATIONS
+===================================== */
+
+.toasts {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 100;
+    display: grid;
+    gap: 9px;
+}
+
+.toast {
+    background: #1a514b;
+    color: #eafffb;
+    border: 1px solid #2a766d;
+    border-radius: 9px;
+    padding: 13px 17px;
+    box-shadow: 0 8px 25px #0005;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   28. RESPONSIVE DESIGN
+===================================== */
+
+/* Tablets and smaller laptops */
+
+@media (max-width: 1100px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 760px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 10px 0 30px #0008;
+    }
+
+    main {
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 0 17px;
+    }
+
+    .content {
+        padding: 22px 16px;
+    }
+
+    .mobile {
+        display: grid;
+    }
+
+    .head-right #today {
+        display: none;
+    }
+
+    footer {
+        padding: 16px;
+    }
+
+}
+
+
+/* Small mobile devices */
+
+@media (max-width: 520px) {
+
+    .stat {
+        padding: 13px;
+    }
+
+    .stat strong {
+        font-size: 22px;
+    }
+
+    .welcome,
+    .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .summary {
+        gap: 8px;
+    }
+
+    .summary .panel {
+        padding: 12px;
+    }
+
+    .summary strong {
+        font-size: 19px;
+    }
+
+    .selectors,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+}
+
+
+/* =====================================
+   29. LIGHT THEME
+===================================== */
+
+body.light {
+    --bg: #f3f7f8;
+    --surface: #fff;
+    --surface2: #f7fafb;
+    --text: #1e3038;
+    --muted: #84939a;
+    --border: #e1e9ec;
+    --soft: #e3f4f1;
+    --shadow: 0 8px 25px #1b36410b;
+}
+
+body.light .sidebar,
+body.light .topbar {
+    background: #fff;
+}
+
+body.light .modal,
+body.light .drawer {
+    background: #fff;
+}
+
+body.light th {
+    background: #f3f7f8;
+}
+
+body.light .status {
+    filter: saturate(.9);
+}
